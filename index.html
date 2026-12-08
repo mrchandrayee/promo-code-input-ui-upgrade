@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Basic and premium promo code input UI with working discount validation.">
+  <title>Promo Code Input UI Upgrade</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>PROMO CODE INPUT<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo" aria-label="Promo code input comparison">
+    <h2>Basic Promo Code Input</h2>
+    <form class="basic-card" id="basic-form">
+      <div class="basic-entry">
+        <span class="ticket-icon" aria-hidden="true">▤</span>
+        <input id="basic-code" type="text" placeholder="Enter Promo Code" aria-label="Basic promo code" autocomplete="off">
+      </div>
+      <button class="basic-apply" type="submit">APPLY</button>
+      <p class="basic-feedback" id="basic-feedback" aria-live="polite"></p>
+    </form>
+
+    <h2 class="premium-title">Premium Promo Code Input</h2>
+    <form class="premium-card" id="premium-form">
+      <div class="premium-entry" id="premium-entry">
+        <span class="ticket-icon premium-ticket" aria-hidden="true">▤</span>
+        <label class="sr-only" for="premium-code">Promo Code</label>
+        <input id="premium-code" type="text" placeholder="Promo Code" autocomplete="off" maxlength="24">
+        <button type="button" class="clear-code" id="clear-code" aria-label="Clear promo code" hidden>×</button>
+        <button class="premium-apply" type="submit">APPLY</button>
+      </div>
+      <div class="benefits" aria-label="Promo code benefits">
+        <span>♥ <b>Secure</b></span>
+        <span>◆ <b>Best Offer</b></span>
+        <span>◷ <b>Limited Time</b></span>
+        <strong>20% OFF</strong>
+      </div>
+      <div class="success-message" id="success-message" role="status" hidden>
+        <span class="success-check">✓</span>
+        <span><b>Awesome!</b> <strong>20% OFF</strong> applied successfully 🎉</span>
+      </div>
+      <p class="premium-feedback" id="premium-feedback" aria-live="polite"></p>
+    </form>
+    <p class="follow">FOLLOW FOR MORE UI INSPIRATION</p>
+  </section>
+
+  <section class="code-preview" aria-label="HTML CSS and JavaScript preview">
+    <div class="code-window">
+      <div class="window-bar"><i></i><i></i><i></i><span>HTML</span></div>
+      <pre><code>&lt;form class="premium-card"&gt;
+  &lt;div class="premium-entry"&gt;
+    &lt;span class="ticket-icon"&gt;▤&lt;/span&gt;
+    &lt;input id="promo-code"
+      placeholder="Promo Code"&gt;
+    &lt;button type="button"&gt;×&lt;/button&gt;
+    &lt;button type="submit"&gt;APPLY&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="benefits"&gt;
+    &lt;span&gt;Secure&lt;/span&gt;
+    &lt;span&gt;Best Offer&lt;/span&gt;
+    &lt;span&gt;Limited Time&lt;/span&gt;
+    &lt;strong&gt;20% OFF&lt;/strong&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-bar"><i></i><i></i><i></i><span>CSS</span></div>
+      <pre><code>.premium-entry {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ff9a70;
+  border-radius: 10px;
+  padding: 5px;
+  background: #fff;
+}
+.premium-apply {
+  color: #fff;
+  background: linear-gradient(
+    110deg, #ffb52d, #ff5e54
+  );
+  border: 0;
+  border-radius: 7px;
+}
+.premium-entry:focus-within {
+  box-shadow: 0 0 0 3px #ff9a7025;
+}</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-bar"><i></i><i></i><i></i><span>JavaScript</span></div>
+      <pre><code>const validCodes = {
+  SAVE20: 20
+};
+form.addEventListener("submit", e =&gt; {
+  e.preventDefault();
+  const code = input.value.trim().toUpperCase();
+  if (validCodes[code]) {
+    showSuccess(validCodes[code]);
+  } else {
+    showError("Invalid promo code");
+  }
+});</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-bar"><i></i><i></i><i></i><span>JavaScript</span></div>
+      <pre><code>clearButton.addEventListener("click", () =&gt; {
+  input.value = "";
+  input.focus();
+  updateClearButton();
+  hideFeedback();
+});
+function updateClearButton() {
+  clearButton.hidden = !input.value;
+}</code></pre>
+    </div>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION 🚀</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
